@@ -21,11 +21,6 @@
 
 // F7FF, December 2026
 
-
-// https://www.google.com/search?q=patch+nvml+to+allow+setting+mobile+tdp&oq=patch+nvml+to+allow+setting+mobile+tdp&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRiPAjIHCAMQIRiPAtIBCDUwOTVqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8&mstk=AUtExfCVcRwbgqZhUEd2NKfwaYdIJMvulXo-9M9lvA_tyPUh9-tEHXEYcdsk6JA_ZAnQd8KEbuWPKf8UcArF-rEzwbHCh29b6Ey8nIHIUyba2uVtLqd9utu0e0AF2w82a7vsysmQNOFqbBs2wmugmsEEMmVVxedfj5ckNDP025i6i9iKbu8T7sQosJvo8urkFruydmO6iCRpizG5i484Gxl4sw8l18_IEd7iE1Ave8_d81CzDEsLT_t_d_Gppbrbl8k8ISRkEK0vQ3b2dmViDOet3x22WGbLXCUoXsDNkIjdg2Db8A_hYvXJkNUzzLnq8ezF727gnp2x_V433ksrLs6stKogmx3Yec47LQ&csuir=1&aioh=3&aep=154&mtid=usoba-b2Befw0PEP7_XlkAI&udm=50#aof=1
-
-
-
 typedef struct {
     uint32_t hClient;
     uint32_t hObject;
