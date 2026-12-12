@@ -1,7 +1,7 @@
 # power_set_nvml_fixer
 A wrapper that wraps nvidia-smi, and fixes the -pl flag on mobile silicon.
 
--# *why is it that half of my public repos are nvidia fixes now?*
+*why is it that half of my public repos are nvidia fixes now?*
 
 If you try to run `sudo nvidia-smi pl [power limit in watts]` on most Turing-or-later (RTX >1600) Nvidia mobile GPUs, you get:
 ```
