@@ -101,7 +101,7 @@ int ioctl(int fd, unsigned long req, ...) {
         return real_ioctl(fd, req, arg);
     }
 
-    // if it IS a pl_set, extract its parameters
+    // if it IS a pl_set, extract its parameters. Note that NVOS54_PARAMETERS can segfault if it isn't a pl_set
     fprintf(stderr, "power_set_nvml_fixer:> 0x2080e61e (NV2080_CTRL_CMD_PERF_POLICIES_SET_STATUS) ioctl detected, parsing and attempting to run with policyIDx 0x01...\n");
 
     NVOS54_PARAMETERS *rm = (NVOS54_PARAMETERS *)arg;
@@ -111,7 +111,7 @@ int ioctl(int fd, unsigned long req, ...) {
     int orig_ret = 0;
     uint32_t orig_status = 0;
 
-    // attempt with policyID 0x01 (this is probably already what NVML is trying anyways, but give it a shot in case it works)
+    // attempt with NV2080_CTRL_PERF_POLICY_SW_ID_USER_TGP (policyIDx 0x01) (this is probably already what NVML is trying anyways, but give it a shot in case it works)
     if (try_set_pl(real_ioctl, fd, req, rm, orig_word0, 0x01, &orig_ret, &orig_status)) {
         fprintf(stderr, "power_set_nvml_fixer:> policyIDx 0x01 worked. You probably don't need power_set_nvml_fixer?\n");
         return NV_OK;
@@ -123,18 +123,19 @@ int ioctl(int fd, unsigned long req, ...) {
         return NV_OK;
     }
 
-    fprintf(stderr, "power_set_nvml_fixer:> policyIDx 0x08 failed. Weird. Retrying with index 0x03...\n");
+    fprintf(stderr, "power_set_nvml_fixer:> policyIDx 0x08 failed. Retrying with index 0x03...\n");
     if (try_set_pl(real_ioctl, fd, req, rm, orig_word0, 0x03, NULL, NULL)) {
-        fprintf(stderr, "power_set_nvml_fixer:> policyIDx 0x08 seemed to work. Returning NV_OK\n");
+        fprintf(stderr, "power_set_nvml_fixer:> policyIDx 0x08 seemed to work. Returning NV_OK and continuing...\n");
         return NV_OK;
     }
 
-    // nothing worked, give up and return the response from 0x01 (what WOULD have been returned if we did nothing)
+    // nothing worked, give up 
     fprintf(stderr,
             "power_set_nvml_fixer:> Failed to set power limit (%u mW) across policyIdx 0x01, 0x08, and 0x03 "
             "(0x01 ret=%d, rm_status=0x%x)... did you forget sudo?\n",
             pl->limit_mw, orig_ret, orig_status);
 
+    // return the response from 0x01 (what WOULD have been returned if we did nothing)
     pl->policy_and_flags = orig_word0;
     rm->status = orig_status;
     return orig_ret;
